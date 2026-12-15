@@ -6,15 +6,17 @@ A Next.js storefront and Super Admin dashboard backed by PostgreSQL.
 
 1. Install Node.js 20.9+ and create a PostgreSQL database for this site.
 2. Copy `.env.example` to `.env.local`. Set `DATABASE_URL` to the database connection string. The database role needs permission to create and update tables. Set `ADMIN_PASSWORD` to a password of at least 12 characters and `COOKIE_SECRET` to a private random value of at least 32 characters.
-3. Run `npm ci` and `npm run dev`. Open the URL printed by Next.js. The app creates its tables and populates the demo catalog on the first visit to an empty database.
+3. Run `npm ci` and `npm run dev`. Open the URL printed by Next.js. The app creates its tables on the first visit. For a disposable demo only, set `STORE_DEMO_DATA=1` to add sample data. It is off by default.
 
 ## Manage the store
+
+- In **Storefront → Homepage hero**, edit the headline, optional second line, and optional introduction. Save, then open **Preview storefront** to check your changes. Existing stores keep the original copy until you save new text.
 
 - Open `/admin`. In **Storefront → Navigation menu**, use **Add link** or **Remove**, or edit a link in place. Enter a store path such as `/shop`, then save. Both desktop and mobile use the saved menu.
 - In **Products**, use **New product**, **Edit**, or **Delete**. Product categories and collections are populated from the catalog. In **Orders**, review orders and update fulfillment.
 - Customer checkout uses cash on delivery. Orders reserve stock in PostgreSQL and can be tracked with the order number and checkout email. Online payment is available when Razorpay is configured below.
 - For seller information on printable order documents, set `STORE_LEGAL_NAME`, `STORE_BILLING_ADDRESS`, `STORE_GSTIN` and `STORE_GST_STATE` using your registered business details. Without seller details, the printable document is an order summary.
-- The demo database and company profile contain sample catalog and marketing data. Replace these with your business details before accepting customer orders. See `GOOGLE_APPS_SCRIPT_SETUP.md` for optional Gmail notifications.
+- A database created by an older release may already contain sample products, profiles, reviews, promotions or case studies. This update never deletes records. Review existing content before accepting customer orders. See `GOOGLE_APPS_SCRIPT_SETUP.md` for optional Gmail notifications.
 
 For Node.js production hosting, set the environment variables on the host and run `npm ci`, `npm run build`, then `npm start` behind HTTPS. Set `NEXT_PUBLIC_SITE_URL` to the production address if sending notifications with links. Super Admin always requires credentials in production.
 
